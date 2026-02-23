@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>CookingDash - 烹饪大作战</title>
+    
+    <!-- 样式 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 背景装饰 -->
+    <div class="bg-decoration left"></div>
+    <div class="bg-decoration right"></div>
+
+    <!-- 游戏容器 -->
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- 加载画面 -->
+    <div id="loading-screen">
+        <h1>🍳 CookingDash</h1>
+        <p class="subtitle">烹饪大作战 - 1v1 PVP</p>
+        <div class="loading-spinner"></div>
+        <p id="loading-text">加载中...</p>
+    </div>
+
+    <!-- JavaScript 文件（按顺序加载，不使用ES6模块） -->
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/effects.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/entities.js"></script>
+    <!-- 1v1模式 -->
+    <script src="js/game.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/renderer.js"></script>
+    <!-- 2v2模式 -->
+    <script src="js/game2v2.js"></script>
+    <script src="js/ai2v2.js"></script>
+    <script src="js/renderer2v2.js"></script>
+    <!-- 合作模式（2.5D等距视角） -->
+    <script src="js/isometric.js"></script>
+    <script src="js/particlesCoop.js"></script>
+    <script src="js/postProcess.js"></script>
+    <script src="js/gameCoop.js"></script>
+    <script src="js/aiCoop.js"></script>
+    <script src="js/rendererCoop.js"></script>
+    <script src="js/rendererCoopIso.js"></script>
+    <!-- 新手教程 -->
+    <script src="js/tutorial.js"></script>
+    <script src="js/tutorialRenderer.js"></script>
+    <!-- 编辑器 -->
+    <script src="js/editor/configEditor.js"></script>
+    <!-- 菜单和入口 -->
+    <script src="js/menu.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

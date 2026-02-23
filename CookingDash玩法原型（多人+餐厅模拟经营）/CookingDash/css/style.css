@@ -1,0 +1,154 @@
+/**
+ * CookingDash 样式文件
+ * 处理屏幕适配和Canvas容器样式
+ */
+
+/* 重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 禁止用户选择文本 */
+html, body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background: #1a1a2e;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "Noto Sans SC", Arial, sans-serif;
+}
+
+/* 游戏容器 - 居中显示 */
+#game-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    /* 宽高由JS动态设置 */
+}
+
+/* 游戏画布 */
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* 确保像素清晰 */
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+    image-rendering: pixelated;
+}
+
+/* 加载画面 */
+#loading-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading-screen h1 {
+    color: #FF6B35;
+    font-size: 48px;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+}
+
+#loading-screen .subtitle {
+    color: #F7C59F;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+/* 加载动画 */
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid #333;
+    border-top-color: #FF6B35;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 加载进度文字 */
+#loading-text {
+    color: #888;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+    body {
+        /* 禁止缩放 */
+        touch-action: manipulation;
+    }
+}
+
+/* PC端背景装饰 */
+.bg-decoration {
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.bg-decoration.left {
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        rgba(255, 107, 53, 0.1) 0%, 
+        transparent 100%);
+}
+
+.bg-decoration.right {
+    top: 0;
+    right: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(-90deg, 
+        rgba(255, 107, 53, 0.1) 0%, 
+        transparent 100%);
+}
+
+/* 调试网格（可选） */
+.debug-grid {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: 
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+

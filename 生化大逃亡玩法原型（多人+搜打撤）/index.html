@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="theme-color" content="#1a1a2e">
+    
+    <title>生化大逃杀 - Bio-Escape</title>
+    
+    <!-- 样式 -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- 防止iOS橡皮筋效果 -->
+    <style>
+        html {
+            position: fixed;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <!-- 加载提示 -->
+    <div id="loading">
+        <div class="loading-spinner"></div>
+        <div>加载中...</div>
+    </div>
+
+    <!-- 游戏容器 -->
+    <div id="game-container">
+        <canvas id="game-canvas"></canvas>
+    </div>
+
+    <!-- 调试信息（开发时使用） -->
+    <div id="debug-info"></div>
+
+    <!-- 
+        JavaScript加载顺序非常重要！
+        config.js 必须最先加载
+        main.js 必须最后加载
+    -->
+    
+    <!-- 配置（必须最先加载） -->
+    <script src="js/config.js"></script>
+    
+    <!-- 工具函数 -->
+    <script src="js/utils.js"></script>
+    
+    <!-- 核心模块 -->
+    <script src="js/input.js"></script>
+    <script src="js/camera.js"></script>
+    <script src="js/physics.js"></script>
+    <script src="js/ladder.js"></script>
+    
+    <!-- 火柴人动画系统 -->
+    <script src="js/stick-figure.js"></script>
+    
+    <!-- 游戏对象 -->
+    <script src="js/entities.js"></script>
+    <script src="js/objects.js"></script>
+    <script src="js/loot.js"></script>
+    <script src="js/spawn.js"></script>
+    <script src="js/weapons.js"></script>
+    
+    <!-- AI系统 (v11 探索型AI) -->
+    <script src="js/ai.js?v=11"></script>
+    <script src="js/ai-level2.js?v=39"></script>
+    <script src="js/ai-human-level2.js?v=40"></script>
+    
+    <!-- 调试：检测AI模块加载状态 -->
+    <script>
+        console.log('=== AI模块加载检测 v3 ===');
+        console.log('AI 存在:', typeof AI !== 'undefined');
+        console.log('AILevel2 存在:', typeof AILevel2 !== 'undefined');  // 注意：无下划线
+        console.log('AIHumanLevel2 存在:', typeof AIHumanLevel2 !== 'undefined');
+        if (typeof AILevel2 !== 'undefined') {
+            console.log('AILevel2.updateAllMinions 存在:', typeof AILevel2.updateAllMinions === 'function');
+        }
+        if (typeof AIHumanLevel2 !== 'undefined') {
+            console.log('AIHumanLevel2.updateAll 存在:', typeof AIHumanLevel2.updateAll === 'function');
+        }
+        // 如果模块不存在，检查是否有加载错误
+        if (typeof AILevel2 === 'undefined' || typeof AIHumanLevel2 === 'undefined') {
+            console.error('!!! AI模块加载失败，请检查控制台是否有红色错误信息 !!!');
+        }
+    </script>
+    
+    <!-- 音效系统 -->
+    <script src="js/audio.js"></script>
+    
+    <!-- 视觉特效系统 -->
+    <script src="js/effects.js"></script>
+    
+    <!-- 霓虹赛博风格效果 -->
+    <script src="js/cyber-effects.js"></script>
+    
+    <!-- 战争迷雾系统 -->
+    <script src="js/fog.js"></script>
+    
+    <!-- UI系统 -->
+    <script src="js/ui.js"></script>
+    
+    <!-- 数值编辑器 -->
+    <script src="js/config-editor.js"></script>
+    
+    <!-- 游戏主逻辑 -->
+    <script src="js/game.js"></script>
+    
+    <!-- 自动化测试模块（可选，用于QA测试和Browser MCP集成） -->
+    <script src="js/test-mode.js"></script>
+    
+    <!-- 入口（必须最后加载） -->
+    <script src="js/main.js"></script>
+
+    <!-- 隐藏加载提示 -->
+    <script>
+        window.addEventListener('load', function() {
+            document.getElementById('loading').classList.add('hidden');
+        });
+    </script>
+</body>
+</html>
+

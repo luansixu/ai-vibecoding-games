@@ -1,0 +1,16 @@
+# 排除PPT文件
+*.pptx
+*.lnk
+
+# 排除快捷方式
+*.lnk
+
+# 排除临时备份目录
+backup_before_cyberpunk/
+
+# 排除Cursor IDE日志
+.cursor/
+
+# 保留配置存档目录但排除具体配置文件
+配置存档/*
+!配置存档/.gitkeep

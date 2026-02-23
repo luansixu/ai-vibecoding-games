@@ -1,0 +1,72 @@
+{
+  "exportTime": "2025-12-19 11:15",
+  "version": "1.0",
+  "description": "CookingDash 游戏配置导出",
+  
+  "游戏时间": {
+    "duration": 90,
+    "countdownStart": 3,
+    "sprintPhaseStart": 30
+  },
+  
+  "顾客配置": {
+    "patienceTime": 10,
+    "eatTime": 2,
+    "respawnDelay": 1,
+    "stagger": {
+      "initialDelays": [1, 4, 7],
+      "perSeatOffset": 1.5,
+      "randomRange": 1
+    }
+  },
+  
+  "加工时间": {
+    "grill": {
+      "processTime": 2,
+      "burnDelay": 4
+    },
+    "choppingBoard": {
+      "processTime": 2
+    }
+  },
+  
+  "订单价格": {
+    "OrderMeat": {
+      "basePrice": 7,
+      "probability": 0.5
+    },
+    "OrderCelery": {
+      "basePrice": 8,
+      "probability": 0.5
+    }
+  },
+  
+  "小费配置": {
+    "green": 3,
+    "yellow": 2,
+    "red": 0
+  },
+  
+  "道具配置": {
+    "Freeze": {
+      "duration": 2,
+      "cooldown": 25
+    },
+    "Chili": {
+      "duration": 3,
+      "cooldown": 15
+    }
+  },
+  
+  "共享订单": {
+    "checkInterval": 20,
+    "triggerChance": 0.75,
+    "duration": 25
+  },
+  
+  "玩家配置": {
+    "moveSpeed": 4,
+    "maxSlots": 2
+  }
+}
+
